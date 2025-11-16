@@ -20,7 +20,13 @@ export default function Signup() {
       return;
     }
     try {
-      const res = await api.post("/auth/register", { name, email, password });
+      const res = await api.post("/auth/register", {
+  name,
+  email,
+  password,
+  confirmPassword,
+});
+
       localStorage.setItem("kv_token", res.data.token);
       nav("/");
     } catch (err) {
