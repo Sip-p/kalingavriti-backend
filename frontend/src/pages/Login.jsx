@@ -1,22 +1,31 @@
 import React, { useState } from "react";
-import { api } from "../api/api";
+// import { api } from "../api/api.js";
 import { useNavigate, Link } from "react-router-dom";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import login from "../assets/login.png";
+import { useDispatch,useSelector } from "react-redux";
+import { loginUser } from "../redux/thunks/authTHunks";
+import { setError } from "../redux/slices/authSlice";
+ 
+ 
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const nav = useNavigate();
+ 
+const navigate = useNavigate();
+  const dispatch=useDispatch()
+
+    const {loadig,error}=useSelector((state)=>state.auth)
 
   const submit = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post("/auth/login", { email, password });
-      localStorage.setItem("kv_token", res.data.token);
-      nav("/");
+      
+      const res=await dispatch(loginUser({email,password})).unwrap()
+      navigate("/");
     } catch (err) {
-      alert(err.response?.data?.message || "Login failed");
+      dispatch(setError(err))
     }
   };
 

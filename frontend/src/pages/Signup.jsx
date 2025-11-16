@@ -1,30 +1,35 @@
 import React, { useState } from "react";
-import { api } from "../api/api";
+import  api  from "../api/api";
 import { useNavigate, Link } from "react-router-dom";
 import signup from "../assets/signup.png";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import smallchakra from "../assets/smallchakra.png";
 import { motion } from "framer-motion";
-
+import { useDispatch,useSelector } from "react-redux";
+import { signupUser } from "../redux/thunks/authTHunks";
+import { setLoading,setError } from "../redux/slices/authSlice";
+ 
 export default function Signup() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const nav = useNavigate();
 
+
+  const navigate = useNavigate();
+  const dispatch=useDispatch()
+  const {loadig,error}=useSelector((state)=>state.auth)
   const submit = async (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
-      alert("Passwords do not match!");
+      dispatch(setError("Password do not match"));
       return;
     }
     try {
-      const res = await api.post("/auth/register", { name, email, password });
-      localStorage.setItem("kv_token", res.data.token);
-      nav("/");
+      const res =await dispatch(signupUser({name,email,password,confirmPassword})).unwrap();
+      navigate("/login")
     } catch (err) {
-      alert(err.response?.data?.message || "Signup failed");
+      dispatch(setError(err))
     }
   };
 
