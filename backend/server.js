@@ -17,7 +17,7 @@
 //     process.exit(1);
 //   });
 
-import express from "express";
+import express, { json } from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import mongoose from "mongoose";
@@ -25,7 +25,7 @@ import mongoose from "mongoose";
 import authRoutes from "./src/routes/auth.routes.js";
 
 dotenv.config();
-
+app.use(json())
 const app = express();
 
 // Middlewares
