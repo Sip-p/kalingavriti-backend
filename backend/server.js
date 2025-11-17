@@ -25,9 +25,9 @@ import mongoose from "mongoose";
 import authRoutes from "./src/routes/auth.routes.js";
 
 dotenv.config();
-app.use(json())
+ 
 const app = express();
-
+app.use(json())
 // Middlewares
 app.use(express.json());
 app.use(
