@@ -3,6 +3,7 @@ import { api } from "../api/api";
 import { useNavigate, Link } from "react-router-dom";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import login from "../assets/login.png";
+import { useGoogleLogin } from '@react-oauth/google';
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -19,6 +20,24 @@ export default function Login() {
       alert(err.response?.data?.message || "Login failed");
     }
   };
+
+const googleLogin = useGoogleLogin({
+  onSuccess: async (codeResponse) => {
+    try {
+      const res = await api.post('/auth/google', {
+        code: codeResponse.code,
+      });
+      localStorage.setItem('kv_token', res.data.token);
+      nav('/');
+    } catch (err) {
+      alert(err.response?.data?.message || 'Google login failed');
+    }
+  },
+  onError: () => {
+    alert('Google login error');
+  },
+  flow: 'auth-code',
+});
 
   return (
     <div className="flex flex-col md:flex-row h-screen  bg-gradient-to-b from-yellow-50 to-orange-100">
@@ -102,7 +121,8 @@ export default function Login() {
       {/* Submit */}
       <button
         type="submit"
-        className="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-semibold py-3 rounded-md hover:from-yellow-500 hover:to-orange-500 transition duration-200"
+        className="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-semibold py-3 rounded-md hover:from-yellow-500 hover:to-orange-500 transition duration-200"onClick={() => googleLogin()}
+
       >
         Log In
       </button>
@@ -117,7 +137,8 @@ export default function Login() {
 
     {/* Social Buttons */}
     <div className="flex justify-center gap-4 mb-4">
-      <button className="p-3 rounded-md border border-gray-300 hover:bg-gray-100 transition">
+      <button className="p-3 rounded-md border border-gray-300 hover:bg-gray-100 transition"onClick={() => googleLogin()}
+>
         <FaGoogle className="text-yellow-500 text-lg" />
       </button>
       <button className="p-3 rounded-md border border-gray-300 hover:bg-gray-100 transition">
