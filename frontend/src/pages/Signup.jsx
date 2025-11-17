@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { api } from "../api/api";
+import  api  from "../api/api";
 import { useNavigate, Link } from "react-router-dom";
 import signup from "../assets/signup.png";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import smallchakra from "../assets/smallchakra.png";
 import { motion } from "framer-motion";
+import {useGoogleLogin} from '@react-oauth/google'
 
 export default function Signup() {
   const [email, setEmail] = useState("");
@@ -12,8 +13,7 @@ export default function Signup() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const nav = useNavigate();
-
-  const submit = async (e) => {
+   const submit = async (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
@@ -34,6 +34,25 @@ export default function Signup() {
     }
   };
 
+ 
+
+ const googleLogin = useGoogleLogin({
+  onSuccess: async (codeResponse) => {
+    try {
+      const res = await api.post('/auth/google', {
+        code: codeResponse.code,
+      });
+      localStorage.setItem('kv_token', res.data.token);
+      nav('/');
+    } catch (err) {
+      alert(err.response?.data?.message || 'Google login failed');
+    }
+  },
+  onError: () => {
+    alert('Google login error');
+  },
+  flow: 'auth-code',
+});
   return (
     <div className="flex flex-col md:flex-row w-full overflow-hidden">
       {/* Left Section */}
@@ -180,7 +199,7 @@ export default function Signup() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            <button className="p-2 rounded-md border border-gray-300 hover:bg-gray-100 transition">
+            <button className="p-2 rounded-md border border-gray-300 hover:bg-gray-100 transition" onClick={googleLogin} >
               <FaGoogle className="text-yellow-500 text-lg" />
             </button>
             <button className="p-2 rounded-md border border-gray-300 hover:bg-gray-100 transition">
@@ -201,7 +220,7 @@ export default function Signup() {
             </Link>
           </p>
         </motion.div>
-      </motion.div>
+      </motion.div>                                        
 
       {/* Right Section */}
       <motion.div

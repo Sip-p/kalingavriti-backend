@@ -74,8 +74,14 @@ export default function Header() {
     { name: "Founders Way", path: "/founder" },
   ];
 
+
+  const handleLogout = () => {
+  localStorage.removeItem('kv_token');
+  window.location.href = '/login'; // or use navigate('/login')
+};
+
   return (
-    <header className="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 w-full">
+    <header className="bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50 w-full  ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
 
         {/* LEFT LOGO */}

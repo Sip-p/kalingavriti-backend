@@ -10,17 +10,22 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Founder from './pages/Founder';
-
+import { GoogleOAuthProvider } from '@react-oauth/google';
+import ProtectedRoute from './components/ProtectedRoutes';
 export default function App() {
   return (
+    <GoogleOAuthProvider clientId="610472824749-5choa3lh6ecb564ndiim6fhuaocqefpv.apps.googleusercontent.com">
+
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1 container mx-auto  ">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/community" element={<Community />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/blog" element={<Blog />} />
+          <Route path="/community" element={ 
+            <ProtectedRoute><Community /></ProtectedRoute>
+          } />
+          <Route path="/events" element={<ProtectedRoute><Events /></ProtectedRoute>} />
+          <Route path="/blog" element={<ProtectedRoute><Blog /></ProtectedRoute>} />
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -29,5 +34,7 @@ export default function App() {
       </main>
       <Footer />
     </div>
+      </GoogleOAuthProvider>
+
   );
 }
