@@ -3,11 +3,15 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import login from "../assets/login.png";
+<<<<<<< HEAD
 import { useDispatch,useSelector } from "react-redux";
 import { loginUser } from "../redux/thunks/authTHunks";
 import { setError } from "../redux/slices/authSlice";
  
  
+=======
+import { useGoogleLogin } from '@react-oauth/google';
+>>>>>>> main
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -28,6 +32,24 @@ const navigate = useNavigate();
       dispatch(setError(err))
     }
   };
+
+const googleLogin = useGoogleLogin({
+  onSuccess: async (codeResponse) => {
+    try {
+      const res = await api.post('/auth/google', {
+        code: codeResponse.code,
+      });
+      localStorage.setItem('kv_token', res.data.token);
+      nav('/');
+    } catch (err) {
+      alert(err.response?.data?.message || 'Google login failed');
+    }
+  },
+  onError: () => {
+    alert('Google login error');
+  },
+  flow: 'auth-code',
+});
 
   return (
     <div className="flex flex-col md:flex-row h-screen  bg-gradient-to-b from-yellow-50 to-orange-100">
@@ -111,7 +133,8 @@ const navigate = useNavigate();
       {/* Submit */}
       <button
         type="submit"
-        className="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-semibold py-3 rounded-md hover:from-yellow-500 hover:to-orange-500 transition duration-200"
+        className="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-semibold py-3 rounded-md hover:from-yellow-500 hover:to-orange-500 transition duration-200"onClick={() => googleLogin()}
+
       >
         Log In
       </button>
@@ -126,7 +149,8 @@ const navigate = useNavigate();
 
     {/* Social Buttons */}
     <div className="flex justify-center gap-4 mb-4">
-      <button className="p-3 rounded-md border border-gray-300 hover:bg-gray-100 transition">
+      <button className="p-3 rounded-md border border-gray-300 hover:bg-gray-100 transition"onClick={() => googleLogin()}
+>
         <FaGoogle className="text-yellow-500 text-lg" />
       </button>
       <button className="p-3 rounded-md border border-gray-300 hover:bg-gray-100 transition">

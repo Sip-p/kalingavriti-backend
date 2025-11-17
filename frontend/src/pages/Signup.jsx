@@ -5,21 +5,31 @@ import signup from "../assets/signup.png";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import smallchakra from "../assets/smallchakra.png";
 import { motion } from "framer-motion";
+<<<<<<< HEAD
 import { useDispatch,useSelector } from "react-redux";
 import { signupUser } from "../redux/thunks/authTHunks";
 import { setLoading,setError } from "../redux/slices/authSlice";
  
+=======
+import {useGoogleLogin} from '@react-oauth/google'
+
+>>>>>>> main
 export default function Signup() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+<<<<<<< HEAD
 
 
   const navigate = useNavigate();
   const dispatch=useDispatch()
   const {loadig,error}=useSelector((state)=>state.auth)
   const submit = async (e) => {
+=======
+  const nav = useNavigate();
+   const submit = async (e) => {
+>>>>>>> main
     e.preventDefault();
     if (password !== confirmPassword) {
       dispatch(setError("Password do not match"));
@@ -33,6 +43,25 @@ export default function Signup() {
     }
   };
 
+ 
+
+ const googleLogin = useGoogleLogin({
+  onSuccess: async (codeResponse) => {
+    try {
+      const res = await api.post('/auth/google', {
+        code: codeResponse.code,
+      });
+      localStorage.setItem('kv_token', res.data.token);
+      nav('/');
+    } catch (err) {
+      alert(err.response?.data?.message || 'Google login failed');
+    }
+  },
+  onError: () => {
+    alert('Google login error');
+  },
+  flow: 'auth-code',
+});
   return (
     <div className="flex flex-col md:flex-row w-full overflow-hidden">
       {/* Left Section */}
@@ -179,7 +208,7 @@ export default function Signup() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            <button className="p-2 rounded-md border border-gray-300 hover:bg-gray-100 transition">
+            <button className="p-2 rounded-md border border-gray-300 hover:bg-gray-100 transition" onClick={googleLogin} >
               <FaGoogle className="text-yellow-500 text-lg" />
             </button>
             <button className="p-2 rounded-md border border-gray-300 hover:bg-gray-100 transition">

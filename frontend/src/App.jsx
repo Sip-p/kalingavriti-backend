@@ -10,9 +10,12 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Founder from './pages/Founder';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 
 export default function App() {
   return (
+    <GoogleOAuthProvider clientId="610472824749-5choa3lh6ecb564ndiim6fhuaocqefpv.apps.googleusercontent.com">
+
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1 container mx-auto  ">
@@ -29,5 +32,7 @@ export default function App() {
       </main>
       <Footer />
     </div>
+      </GoogleOAuthProvider>
+
   );
 }
