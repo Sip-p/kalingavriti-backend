@@ -5,41 +5,26 @@ import signup from "../assets/signup.png";
 import { FaGoogle, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import smallchakra from "../assets/smallchakra.png";
 import { motion } from "framer-motion";
-<<<<<<< HEAD
-import { useDispatch,useSelector } from "react-redux";
-import { signupUser } from "../redux/thunks/authTHunks";
-import { setLoading,setError } from "../redux/slices/authSlice";
- 
-=======
 import {useGoogleLogin} from '@react-oauth/google'
 
->>>>>>> main
 export default function Signup() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-<<<<<<< HEAD
-
-
-  const navigate = useNavigate();
-  const dispatch=useDispatch()
-  const {loadig,error}=useSelector((state)=>state.auth)
-  const submit = async (e) => {
-=======
   const nav = useNavigate();
    const submit = async (e) => {
->>>>>>> main
     e.preventDefault();
     if (password !== confirmPassword) {
-      dispatch(setError("Password do not match"));
+      alert("Passwords do not match!");
       return;
     }
     try {
-      const res =await dispatch(signupUser({name,email,password,confirmPassword})).unwrap();
-      navigate("/login")
+      const res = await api.post("/auth/register", { name, email, password });
+      localStorage.setItem("kv_token", res.data.token);
+      nav("/");
     } catch (err) {
-      dispatch(setError(err))
+      alert(err.response?.data?.message || "Signup failed");
     }
   };
 
@@ -229,7 +214,7 @@ export default function Signup() {
             </Link>
           </p>
         </motion.div>
-      </motion.div>
+      </motion.div>                                        
 
       {/* Right Section */}
       <motion.div

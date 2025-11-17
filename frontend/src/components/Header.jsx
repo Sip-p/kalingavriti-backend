@@ -5,12 +5,12 @@ import { Menu, X } from "lucide-react";
 import logo from "../assets/logo.jpg";
 import odisha from "../assets/odisha.png";
 import search from "../assets/search.png";
-
+import useAuth from "../hooks/useAuth";
 export default function Header() {
   const [showMore, setShowMore] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
-
+const isAuthenticated=useAuth()
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event) {
@@ -33,6 +33,12 @@ export default function Header() {
     { name: "About Us", path: "/about" },
     { name: "Founders Way", path: "/founder" },
   ];
+
+
+  const handleLogout = () => {
+  localStorage.removeItem('kv_token');
+  window.location.href = '/login'; // or use navigate('/login')
+};
 
   return (
     <header className="bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50 w-full  ">
@@ -157,12 +163,20 @@ export default function Header() {
 
           {/* JOIN BUTTON */}
           <motion.div whileHover={{ scale: 1.1 }}>
+            {!isAuthenticated ?
             <Link
               to="/signup"
               className="px-5 py-1.5 bg-gradient-to-r from-yellow-400 to-yellow-500 text-white rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
             >
               Join Us
-            </Link>
+            </Link>:
+           <Link
+  to="#"
+  onClick={handleLogout}
+  className="px-5 py-1.5 bg-gradient-to-r from-orange-400 to-red-500 text-white rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
+>
+  Logout
+</Link>}
           </motion.div>
         </nav>
       </div>
