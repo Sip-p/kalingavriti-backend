@@ -7,12 +7,12 @@ import facebook from "../assets/facebook.png";
 
 const ContactUs = () => {
   return (
-    <div className="w-full bg-gradient-to-b from-[#fff7e6] to-white py-16 px-6">
+    <div className="w-full bg-gradient-to-l from-[#f6be6a] to-[#cdbeb5] py-16 px-6">
       
       {/* Section Tag + Heading + Subtitle (ALL LEFT ALIGNED NOW) */}
       <div className="max-w-6xl mx-auto mb-12">
         <div className="mb-8">
-          <span className="px-4 py-1  border border-orange-400 text-black rounded-full text-xs tracking-wide">
+          <span className="px-4 py-1 border-2  bg-white hover:bg-orange-400 font-bold hover:text-white hover:cursor-pointer border-orange-400 text-black rounded-full text-xs tracking-wide">
             🛑 CONNECT & INQUIRIES
           </span>
         </div>

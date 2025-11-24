@@ -121,8 +121,7 @@ const googleLogin = useGoogleLogin({
       {/* Submit */}
       <button
         type="submit"
-        className="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-semibold py-3 rounded-md hover:from-yellow-500 hover:to-orange-500 transition duration-200"onClick={() => googleLogin()}
-
+        className="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-semibold py-3 rounded-md hover:from-yellow-500 hover:to-orange-500 transition duration-200" 
       >
         Log In
       </button>
