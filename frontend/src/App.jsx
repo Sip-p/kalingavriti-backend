@@ -12,6 +12,7 @@ import Signup from './pages/Signup';
 import Founder from './pages/Founder';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import ProtectedRoute from './components/ProtectedRoutes';
+import ContactUs from './pages/ContactUs';
 export default function App() {
   return (
     <GoogleOAuthProvider clientId="610472824749-5choa3lh6ecb564ndiim6fhuaocqefpv.apps.googleusercontent.com">
@@ -29,7 +30,8 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/founder" element={<Founder />} />
+          <Route path="/synergyvoice" element={<Founder />} />
+             <Route path="/contact" element={<ContactUs />} />
         </Routes>
       </main>
       <Footer />
